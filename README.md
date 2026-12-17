@@ -8,6 +8,7 @@ This repository contains a **Google Tag Manager (GTM) Web Container export** (`t
 
 - **Pre-configured GA4 Tags and Triggers**  
   Includes multiple GA4 tags such as:
+  - Page view (+ Page view on Shopify consent update)
   - Search
   - Login
   - Sign up
@@ -24,13 +25,12 @@ This repository contains a **Google Tag Manager (GTM) Web Container export** (`t
   - Purchase
 
 - **DataLayer Variables for Shopify**  
-  Captures essential e-commerce data from Shopify's dataLayer, such as:
-  - Transaction ID
-  - Items
-  - Tax
-  - Value
-  - Currency
+  Captures page and user data from Shopify's dataLayer, such as:
+  - Page location and referrer
+  - `shopify_y`
   - User-specific details (email, phone, address components)
+
+  E-commerce data (transaction ID, items, value, currency...) is sent by the GA4 event tags directly from the `ecommerce` dataLayer object.
 
 - **Server-Side Tracking Integration**  
   Allows seamless server-side tracking through a configurable `server_container_url`.
@@ -90,6 +90,8 @@ Before using this container, ensure you have:
 
 ### Triggers
 - Pre-configured to fire on custom Shopify events, such as:
+  - `page_view`
+  - `shopify_consent_updated`
   - `add_to_cart`
   - `begin_checkout`
 
@@ -98,10 +100,8 @@ Before using this container, ensure you have:
   - `GA4 - Measurement ID`
   - `GA4 - Server Container URL`
 
-- **DataLayer Variables** for e-commerce:
-  - Transaction ID
-  - Items
-  - Currency
+- **DataLayer Variables**:
+  - Page location, page referrer, `shopify_y`
   - User details (email, phone, address components)
 
 ### Built-in Variables

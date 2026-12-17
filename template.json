@@ -1,6 +1,6 @@
 {
     "exportFormatVersion": 2,
-    "exportTime": "2025-01-29 14:53:14",
+    "exportTime": "2026-12-17 11:28:05",
     "containerVersion": {
         "path": "accounts/6247752723/containers/194353974/versions/0",
         "accountId": "6247752723",
@@ -10,12 +10,12 @@
             "path": "accounts/6247752723/containers/194353974",
             "accountId": "6247752723",
             "containerId": "194353974",
-            "name": "Shopify - GTM Client",
+            "name": "Shopify - GTM Client for server-side",
             "publicId": "GTM-TCKXLP9T",
             "usageContext": [
                 "WEB"
             ],
-            "fingerprint": "1725550347418",
+            "fingerprint": "1743662883849",
             "tagManagerUrl": "https://tagmanager.google.com/#/container/accounts/6247752723/containers/194353974/workspaces?apiLink=container",
             "features": {
                 "supportUserPermissions": true,
@@ -1144,6 +1144,139 @@
                 "consentSettings": {
                     "consentStatus": "NOT_SET"
                 }
+            },
+            {
+                "accountId": "6247752723",
+                "containerId": "194353974",
+                "tagId": "82",
+                "name": "GA4 - Event - Page view",
+                "type": "gaawe",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "sendEcommerceData",
+                        "value": "false"
+                    },
+                    {
+                        "type": "LIST",
+                        "key": "eventSettingsTable",
+                        "list": [
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "shopify_y"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{DLV - shopify_y}}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "page_location"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{DLV - Page location}}"
+                                    }
+                                ]
+                            },
+                            {
+                                "type": "MAP",
+                                "map": [
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameter",
+                                        "value": "page_referrer"
+                                    },
+                                    {
+                                        "type": "TEMPLATE",
+                                        "key": "parameterValue",
+                                        "value": "{{DLV - Page referrer}}"
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventName",
+                        "value": "page_view"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "measurementIdOverride",
+                        "value": "{{GA4 - Measurement id}}"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventSettingsVariable",
+                        "value": "{{GA4 - Event settings - User Data}}"
+                    }
+                ],
+                "fingerprint": "1797506141845",
+                "firingTriggerId": [
+                    "51"
+                ],
+                "parentFolderId": "5",
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
+            },
+            {
+                "accountId": "6247752723",
+                "containerId": "194353974",
+                "tagId": "83",
+                "name": "GA4 - Event - Page view consent updated",
+                "type": "gaawe",
+                "parameter": [
+                    {
+                        "type": "BOOLEAN",
+                        "key": "sendEcommerceData",
+                        "value": "false"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventName",
+                        "value": "page_view"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "measurementIdOverride",
+                        "value": "{{GA4 - Measurement id}}"
+                    },
+                    {
+                        "type": "TEMPLATE",
+                        "key": "eventSettingsVariable",
+                        "value": "{{GA4 - Event settings - User Data}}"
+                    }
+                ],
+                "fingerprint": "1797506178569",
+                "firingTriggerId": [
+                    "81"
+                ],
+                "parentFolderId": "5",
+                "tagFiringOption": "ONCE_PER_EVENT",
+                "monitoringMetadata": {
+                    "type": "MAP"
+                },
+                "consentSettings": {
+                    "consentStatus": "NOT_SET"
+                }
             }
         ],
         "trigger": [
@@ -1562,6 +1695,31 @@
                 ],
                 "fingerprint": "1738161966469",
                 "parentFolderId": "5"
+            },
+            {
+                "accountId": "6247752723",
+                "containerId": "194353974",
+                "triggerId": "81",
+                "name": "GA4 - Trigger - Shopify consent updated",
+                "type": "CUSTOM_EVENT",
+                "customEventFilter": [
+                    {
+                        "type": "EQUALS",
+                        "parameter": [
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg0",
+                                "value": "{{_event}}"
+                            },
+                            {
+                                "type": "TEMPLATE",
+                                "key": "arg1",
+                                "value": "shopify_consent_updated"
+                            }
+                        ]
+                    }
+                ],
+                "fingerprint": "1797505847202"
             }
         ],
         "variable": [
@@ -1604,7 +1762,7 @@
                                     {
                                         "type": "TEMPLATE",
                                         "key": "parameterValue",
-                                        "value": "true"
+                                        "value": "false"
                                     }
                                 ]
                             },
@@ -1626,116 +1784,8 @@
                         ]
                     }
                 ],
-                "fingerprint": "1738161393531",
+                "fingerprint": "1797505876180",
                 "parentFolderId": "5"
-            },
-            {
-                "accountId": "6247752723",
-                "containerId": "194353974",
-                "variableId": "6",
-                "name": "DLV - Ecommerce - Transaction id",
-                "type": "v",
-                "parameter": [
-                    {
-                        "type": "INTEGER",
-                        "key": "dataLayerVersion",
-                        "value": "2"
-                    },
-                    {
-                        "type": "BOOLEAN",
-                        "key": "setDefaultValue",
-                        "value": "false"
-                    },
-                    {
-                        "type": "TEMPLATE",
-                        "key": "name",
-                        "value": "ecommerce.transaction_id"
-                    }
-                ],
-                "fingerprint": "1727330188174",
-                "parentFolderId": "17",
-                "formatValue": {}
-            },
-            {
-                "accountId": "6247752723",
-                "containerId": "194353974",
-                "variableId": "7",
-                "name": "DLV - Ecommerce - Items",
-                "type": "v",
-                "parameter": [
-                    {
-                        "type": "INTEGER",
-                        "key": "dataLayerVersion",
-                        "value": "2"
-                    },
-                    {
-                        "type": "BOOLEAN",
-                        "key": "setDefaultValue",
-                        "value": "false"
-                    },
-                    {
-                        "type": "TEMPLATE",
-                        "key": "name",
-                        "value": "ecommerce.items"
-                    }
-                ],
-                "fingerprint": "1727330188171",
-                "parentFolderId": "17",
-                "formatValue": {}
-            },
-            {
-                "accountId": "6247752723",
-                "containerId": "194353974",
-                "variableId": "8",
-                "name": "DLV - Ecommerce - Tax",
-                "type": "v",
-                "parameter": [
-                    {
-                        "type": "INTEGER",
-                        "key": "dataLayerVersion",
-                        "value": "2"
-                    },
-                    {
-                        "type": "BOOLEAN",
-                        "key": "setDefaultValue",
-                        "value": "false"
-                    },
-                    {
-                        "type": "TEMPLATE",
-                        "key": "name",
-                        "value": "ecommerce.tax"
-                    }
-                ],
-                "fingerprint": "1727330188175",
-                "parentFolderId": "17",
-                "formatValue": {}
-            },
-            {
-                "accountId": "6247752723",
-                "containerId": "194353974",
-                "variableId": "9",
-                "name": "DLV - Ecommerce - Value",
-                "type": "v",
-                "parameter": [
-                    {
-                        "type": "INTEGER",
-                        "key": "dataLayerVersion",
-                        "value": "2"
-                    },
-                    {
-                        "type": "BOOLEAN",
-                        "key": "setDefaultValue",
-                        "value": "false"
-                    },
-                    {
-                        "type": "TEMPLATE",
-                        "key": "name",
-                        "value": "ecommerce.value"
-                    }
-                ],
-                "fingerprint": "1727330188173",
-                "parentFolderId": "17",
-                "formatValue": {}
             },
             {
                 "accountId": "6247752723",
@@ -1748,21 +1798,6 @@
                         "type": "LIST",
                         "key": "eventSettingsTable",
                         "list": [
-                            {
-                                "type": "MAP",
-                                "map": [
-                                    {
-                                        "type": "TEMPLATE",
-                                        "key": "parameter",
-                                        "value": "user_id"
-                                    },
-                                    {
-                                        "type": "TEMPLATE",
-                                        "key": "parameterValue",
-                                        "value": "{{DLV - User - Id}}"
-                                    }
-                                ]
-                            },
                             {
                                 "type": "MAP",
                                 "map": [
@@ -1901,7 +1936,7 @@
                         ]
                     }
                 ],
-                "fingerprint": "1727330013542",
+                "fingerprint": "1797505904569",
                 "parentFolderId": "5"
             },
             {
@@ -1919,87 +1954,6 @@
                 ],
                 "fingerprint": "1725280851164",
                 "parentFolderId": "5",
-                "formatValue": {}
-            },
-            {
-                "accountId": "6247752723",
-                "containerId": "194353974",
-                "variableId": "20",
-                "name": "DLV - Ecommerce - Currency",
-                "type": "v",
-                "parameter": [
-                    {
-                        "type": "INTEGER",
-                        "key": "dataLayerVersion",
-                        "value": "2"
-                    },
-                    {
-                        "type": "BOOLEAN",
-                        "key": "setDefaultValue",
-                        "value": "false"
-                    },
-                    {
-                        "type": "TEMPLATE",
-                        "key": "name",
-                        "value": "ecommerce.currency"
-                    }
-                ],
-                "fingerprint": "1727330188169",
-                "parentFolderId": "17",
-                "formatValue": {}
-            },
-            {
-                "accountId": "6247752723",
-                "containerId": "194353974",
-                "variableId": "21",
-                "name": "DLV - Ecommerce - Coupon",
-                "type": "v",
-                "parameter": [
-                    {
-                        "type": "INTEGER",
-                        "key": "dataLayerVersion",
-                        "value": "2"
-                    },
-                    {
-                        "type": "BOOLEAN",
-                        "key": "setDefaultValue",
-                        "value": "false"
-                    },
-                    {
-                        "type": "TEMPLATE",
-                        "key": "name",
-                        "value": "ecommerce.coupon"
-                    }
-                ],
-                "fingerprint": "1727330188170",
-                "parentFolderId": "17",
-                "formatValue": {}
-            },
-            {
-                "accountId": "6247752723",
-                "containerId": "194353974",
-                "variableId": "22",
-                "name": "DLV - Ecommerce - Shipping",
-                "type": "v",
-                "parameter": [
-                    {
-                        "type": "INTEGER",
-                        "key": "dataLayerVersion",
-                        "value": "2"
-                    },
-                    {
-                        "type": "BOOLEAN",
-                        "key": "setDefaultValue",
-                        "value": "false"
-                    },
-                    {
-                        "type": "TEMPLATE",
-                        "key": "name",
-                        "value": "ecommerce.shipping"
-                    }
-                ],
-                "fingerprint": "1727330188172",
-                "parentFolderId": "17",
                 "formatValue": {}
             },
             {
@@ -2026,60 +1980,6 @@
                     }
                 ],
                 "fingerprint": "1727330188192",
-                "parentFolderId": "17",
-                "formatValue": {}
-            },
-            {
-                "accountId": "6247752723",
-                "containerId": "194353974",
-                "variableId": "24",
-                "name": "DLV - Ecommerce - Item list id",
-                "type": "v",
-                "parameter": [
-                    {
-                        "type": "INTEGER",
-                        "key": "dataLayerVersion",
-                        "value": "2"
-                    },
-                    {
-                        "type": "BOOLEAN",
-                        "key": "setDefaultValue",
-                        "value": "false"
-                    },
-                    {
-                        "type": "TEMPLATE",
-                        "key": "name",
-                        "value": "ecommerce.item_list_id"
-                    }
-                ],
-                "fingerprint": "1727330188166",
-                "parentFolderId": "17",
-                "formatValue": {}
-            },
-            {
-                "accountId": "6247752723",
-                "containerId": "194353974",
-                "variableId": "25",
-                "name": "DLV - Ecommerce - Item list name",
-                "type": "v",
-                "parameter": [
-                    {
-                        "type": "INTEGER",
-                        "key": "dataLayerVersion",
-                        "value": "2"
-                    },
-                    {
-                        "type": "BOOLEAN",
-                        "key": "setDefaultValue",
-                        "value": "false"
-                    },
-                    {
-                        "type": "TEMPLATE",
-                        "key": "name",
-                        "value": "ecommerce.item_list_name"
-                    }
-                ],
-                "fingerprint": "1727330188168",
                 "parentFolderId": "17",
                 "formatValue": {}
             },
@@ -2456,7 +2356,7 @@
                 "name": "Event"
             }
         ],
-        "fingerprint": "1738162394135",
+        "fingerprint": "1797506885856",
         "tagManagerUrl": "https://tagmanager.google.com/#/versions/accounts/6247752723/containers/194353974/versions/0?apiLink=version"
     }
 }
